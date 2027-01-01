@@ -19,8 +19,8 @@
     <SlTestDependency Include="..\Roles\bin\$(Configuration)\net48\ScpModdedRole.Tests.Roles.dll" />
   </ItemGroup>
   <ItemGroup Condition="'$(SlTestUseClient)' == 'true' or '$(SLTEST_CLIENT)' == '1'">
-    <ProjectReference Include="..\..\Example\Client\Ghost.Client.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
-    <ProjectReference Include="..\Client\ScpModdedRole.Tests.Client.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="..\..\Example\Client\Ghost.Client.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
+    <ProjectReference Include="..\Client\ScpModdedRole.Tests.Client.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
     <SlTestClientMod Include="..\..\Client\bin\$(Configuration)\net6.0\ScpModdedRole.dll" />
     <SlTestClientMod Include="..\..\Example\Client\bin\$(Configuration)\net6.0\Ghost.dll" />
     <SlTestClientMod Include="..\Client\bin\$(Configuration)\net6.0\ScpModdedRole.Tests.dll" />

@@ -57,7 +57,7 @@ ModdedRoles.Unregister("example:guard");
 
 `RoleDefinition.Id` is `required`: a plugin that creates one needs `<LangVersion>11</LangVersion>` or later.
 
-`RoleId` holds the id of any role, of the game or modded, whatever its form: see [Doc/role-ids.md](Doc/role-ids.md).
+`RoleId` holds the id of any role, of the game or modded, whatever its form: see [Doc/role-ids.md](https://github.com/warquys/ScpModdedRole/blob/main/Doc/role-ids.md).
 
 ## One class, several roles
 
@@ -79,7 +79,7 @@ The mod makes the same calls. In the class, `this.GetRoleModdedId()` says which 
 ## How it works
 
 Mods and configurations name a role with a string, the network with an int, the game's memory with a `RoleTypeId` lent when
-needed: [Doc/role-ids.md](Doc/role-ids.md) explains the three, the role message and the limit of 193 different roles alive.
+needed: [Doc/role-ids.md](https://github.com/warquys/ScpModdedRole/blob/main/Doc/role-ids.md) explains the three, the role message and the limit of 193 different roles alive.
 
 Agreement: hello → the server sends the sheets of its roles → the client builds each one and confirms it → the server shows it. A
 class whose assembly version differs from the server's is not used.
@@ -162,4 +162,4 @@ GitHub runs the first command on each push. It has no modded game: run the secon
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/warquys/ScpModdedRole/blob/main/LICENSE)
