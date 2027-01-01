@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>Ghost</AssemblyName>
+    <RootNamespace>Ghosts</RootNamespace>
+    <DefineConstants>$(DefineConstants);CLIENT</DefineConstants>
+    <NoWarn>$(NoWarn);NETSDK1138</NoWarn>
+    <!-- The same as the plugin's, otherwise the client does not use its class. -->
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <Import Project="..\..\ScpModdedRole.props" />
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <ProjectReference Include="..\..\Client\ScpModdedRole.Client.csproj" Private="false" />
+    <Reference Include="$(AnomalyGameRoot)\MelonLoader\Il2CppAssemblies\*.dll" Private="false" />
+    <Reference Include="Anomaly.Client.Api" HintPath="$(AnomalySdkRoot)\lib\net6.0\Anomaly.Client.Api.dll" Private="false" />
+    <Reference Include="MelonLoader" HintPath="$(AnomalyGameRoot)\MelonLoader\net6\MelonLoader.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(AnomalyGameRoot)\MelonLoader\net6\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Common" HintPath="$(AnomalyGameRoot)\MelonLoader\net6\Il2CppInterop.Common.dll" Private="false" />
+  </ItemGroup>
+</Project>

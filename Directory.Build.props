@@ -1,0 +1,16 @@
+<Project>
+  <!-- The style of .editorconfig: the build warns about what differs, dotnet format corrects it. -->
+  <PropertyGroup>
+    <Version>0.0.1</Version>
+    <Authors>VT &amp; Omega Dev Team</Authors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Without it, the build does not report unused usings. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <!-- Released files do not contain the paths of the machine that built them. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>

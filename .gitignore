@@ -1,0 +1,6 @@
+bin/
+obj/
+*.user
+.vs/
+.cr/
+ScpModdedRole.user.props

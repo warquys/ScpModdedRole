@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- dotnet pack Package -c Release: one package, with the plugin's API for net48 and the mod's for net6.0. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>ScpModdedRole</PackageId>
+    <Version>0.0.1-beta</Version>
+    <Description>New roles for SCP: Secret Laboratory, added and removed while the server runs, shared by a LabAPI plugin (net48) and a MelonLoader mod for Anomaly (net6.0).</Description>
+    <PackageTags>scpsl;labapi;melonloader;anomaly;roles</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/warquys/ScpModdedRole</RepositoryUrl>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)bin</PackageOutputPath>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <!-- No dependency group: the game's own assemblies cannot be distributed. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Server\ScpModdedRole.Server.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="..\Client\ScpModdedRole.Client.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\Server\bin\$(Configuration)\net48\ScpModdedRole.Server.dll" Pack="true" PackagePath="lib\net48" />
+    <None Include="..\Server\bin\$(Configuration)\net48\ScpModdedRole.Server.xml" Pack="true" PackagePath="lib\net48" />
+    <None Include="..\Client\bin\$(Configuration)\net6.0\ScpModdedRole.dll" Pack="true" PackagePath="lib\net6.0" />
+    <None Include="..\Client\bin\$(Configuration)\net6.0\ScpModdedRole.xml" Pack="true" PackagePath="lib\net6.0" />
+  </ItemGroup>
+</Project>

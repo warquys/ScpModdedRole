@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="ScpModdedRole.props" />
+    <File Path="Shared/RoleAttributes.cs" />
+    <File Path="Shared/ModdedProtocol.cs" />
+  </Folder>
+  <Folder Name="/Example/">
+    <File Path="Example/Shared/Ghost.cs" />
+    <Project Path="Example/Client/Ghost.Client.csproj" />
+    <Project Path="Example/Server/Ghost.Server.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Client/ScpModdedRole.Tests.Client.csproj" />
+    <Project Path="Tests/Roles/ScpModdedRole.Tests.Roles.csproj" />
+    <Project Path="Tests/Server/ScpModdedRole.Tests.Server.csproj" />
+    <File Path="Tests/Shared/OwnBody.cs" />
+  </Folder>
+  <Folder Name="/Tools/">
+    <Project Path="Tools/RoleIdAudit/RoleIdAudit.csproj" />
+  </Folder>
+  <Project Path="Package/ScpModdedRole.csproj" />
+  <Project Path="Client/ScpModdedRole.Client.csproj" />
+  <Project Path="Server/ScpModdedRole.Server.csproj" />
+</Solution>

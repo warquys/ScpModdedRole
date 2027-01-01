@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- dotnet test: see Doc/getting-started.md of ScpSlModdedTestFramework. SlTestUseClient adds the real game. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>15</LangVersion>
+    <RootNamespace>ScpModdedRole.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="NUnit" Version="4.4.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.2.0" />
+    <PackageReference Include="ScpSlModdedTestFramework.NUnit" Version="0.0.1-beta" />
+    <ProjectReference Include="..\..\Server\ScpModdedRole.Server.csproj" SlTestPlugin="true" />
+    <ProjectReference Include="..\..\Example\Server\Ghost.Server.csproj" SlTestPlugin="true" />
+    <ProjectReference Include="..\Roles\ScpModdedRole.Tests.Roles.csproj" />
+    <SlTestDependency Include="..\Roles\bin\$(Configuration)\net48\ScpModdedRole.Tests.Roles.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SlTestUseClient)' == 'true' or '$(SLTEST_CLIENT)' == '1'">
+    <ProjectReference Include="..\..\Example\Client\Ghost.Client.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="..\Client\ScpModdedRole.Tests.Client.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <SlTestClientMod Include="..\..\Client\bin\$(Configuration)\net6.0\ScpModdedRole.dll" />
+    <SlTestClientMod Include="..\..\Example\Client\bin\$(Configuration)\net6.0\Ghost.dll" />
+    <SlTestClientMod Include="..\Client\bin\$(Configuration)\net6.0\ScpModdedRole.Tests.dll" />
+    <SlTestDisabledClientMod Include="UnityExplorer.ML.IL2CPP.CoreCLR.dll" />
+  </ItemGroup>
+</Project>

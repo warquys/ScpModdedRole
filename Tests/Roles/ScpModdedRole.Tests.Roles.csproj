@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The role classes of the tests, apart: .NET Framework, which finds the tests, cannot load a class derived from HumanRole
+    (an interface of the game has methods with a body) and would then find no test at all.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>15</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>ScpModdedRole.Tests</RootNamespace>
+  </PropertyGroup>
+  <Import Project="..\..\ScpModdedRole.props" />
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <ProjectReference Include="..\..\Server\ScpModdedRole.Server.csproj" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(AnomalyServerReferenceDir)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(AnomalyServerReferenceDir)\Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="Mirror" HintPath="$(AnomalyServerReferenceDir)\Mirror.dll" Private="false" />
+    <Reference Include="Pooling" HintPath="$(AnomalyServerReferenceDir)\Pooling.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(AnomalyServerReferenceDir)\UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+</Project>
