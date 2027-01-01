@@ -3,11 +3,11 @@
 A role has three ids. Each one belongs to one place; `RoleId` holds any of them, for the roles of the game and the modded
 ones alike.
 
-| Id | Used in | Lifetime | Example |
-| --- | --- | --- | --- |
-| `string` | Configurations, commands, code | For ever, the same on every server and client | `example:ghost`, `scpsl:ClassD` |
-| `int` (network id) | Messages between the server and the clients | From `Register` to `Unregister` | `12` |
-| `RoleTypeId` | The game's own code and memory | A role of the game: for ever. A modded role: **here and now only** | `ClassD`, `(RoleTypeId)60` |
+| Id                 | Used in                                     | Lifetime                                                           | Example                         |
+| ------------------ | ------------------------------------------- | ------------------------------------------------------------------ | ------------------------------- |
+| `string`           | Configurations, commands, code              | For ever, the same on every server and client                      | `example:ghost`, `scpsl:ClassD` |
+| `int` (network id) | Messages between the server and the clients | From `Register` to `Unregister`                                    | `12`                            |
+| `RoleTypeId`       | The game's own code and memory              | A role of the game: for ever. A modded role: **here and now only** | `ClassD`, `(RoleTypeId)60`      |
 
 > **The RoleTypeId of a modded role is not static.** It is lent while the server runs, changes over time, and may differ
 > between the server and a client. Never write it in code or in a file, never send it in your own messages, never compare one
@@ -31,12 +31,12 @@ client confirmed about the old one is then worthless. It is never the number of 
 The game's role message starts with the RoleTypeId, in one byte. A modded role writes there a value reserved for all of them,
 the **carrier**, followed by its number:
 
-| Bytes | Content |
-| --- | --- |
-| 1 | Carrier: `127` (`sbyte.MaxValue`) |
-| 4 | Network id |
-| 1 | RoleTypeId lent to the role at the moment |
-| … | The game's usual spawn data |
+| Bytes | Content                                   |
+| ----- | ----------------------------------------- |
+| 1     | Carrier: `127` (`sbyte.MaxValue`)         |
+| 4     | Network id                                |
+| 1     | RoleTypeId lent to the role at the moment |
+| …     | The game's usual spawn data               |
 
 The carrier is 127 and not 255: `RoleTypeId` is a **signed** byte, so 255 would be read as `-1`, which is `RoleTypeId.None`.
 
@@ -88,14 +88,14 @@ if (id.TryGetTemplate(out PlayerRoleBase template))
     Logger.Info($"{template.RoleName}, {template.Team}");
 ```
 
-| Member | Answer |
-| --- | --- |
-| `TryResolve(out RoleId)` | The form that can be stored; `false` if no role known here has this id |
-| `IsSameRole(RoleId)` | Do both name the same role, whatever their forms? (`Equals` also compares the forms) |
-| `TryGetTemplate(out PlayerRoleBase)` | Team, name, colour, health… of the role |
-| `IsVanilla` | Is it a role of the game? Also `IsVanilla()` on a RoleTypeId |
-| `IsModded` | Is it a modded role known here? Both are `false` for an unknown id |
-| `ToString()` | The string for a configuration |
+| Member                               | Answer                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------ |
+| `TryResolve(out RoleId)`             | The form that can be stored; `false` if no role known here has this id               |
+| `IsSameRole(RoleId)`                 | Do both name the same role, whatever their forms? (`Equals` also compares the forms) |
+| `TryGetTemplate(out PlayerRoleBase)` | Team, name, colour, health… of the role                                              |
+| `IsVanilla`                          | Is it a role of the game? Also `IsVanilla()` on a RoleTypeId                         |
+| `IsModded`                           | Is it a modded role known here? Both are `false` for an unknown id                   |
+| `ToString()`                         | The string for a configuration                                                       |
 
 These work the same on the server and in a client mod; a client knows a modded role once it has built it.
 
