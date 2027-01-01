@@ -1,0 +1,26 @@
+# The in-game tests, in a real dedicated server on Linux. What the real game sees is not tested here, and the client mod is not
+# built: both need the modded game, which a GitHub runner cannot have.
+name: In-game tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: warquys/SlTestFramework@main
+        with:
+          project: Tests/Server
+          # C# 15.
+          dotnet-version: 11.0.x

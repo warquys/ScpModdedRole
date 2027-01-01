@@ -118,13 +118,15 @@ This is a beta: the API may change between versions, and the server and its clie
 
 ## Build and install
 
-Machine paths go in `ScpModdedRole.user.props` (not in git), next to `ScpModdedRole.props`:
+`sltest install`, of [ScpSlModdedTestFramework](https://github.com/warquys/SlTestFramework/blob/main/Doc/getting-started.md), gives the
+files of the server. The client mod also needs the modded game and the Anomaly SDK. Their paths go in `ScpModdedRole.user.props` (not
+in git), next to `ScpModdedRole.props`:
 
 ```xml
 <Project>
   <PropertyGroup>
-    <AnomalyServerReferenceDir>D:\SteamLibrary\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</AnomalyServerReferenceDir>
     <AnomalyGameRoot>D:\SCP SL client</AnomalyGameRoot>   <!-- modded game, launched once with MelonLoader -->
+    <AnomalySdkRoot>D:\anomaly-sdk</AnomalySdkRoot>   <!-- contains lib\net48 and lib\net6.0 -->
   </PropertyGroup>
 </Project>
 ```
@@ -153,6 +155,8 @@ installed (`sltest install`):
 dotnet test Tests/Server
 $env:SLTEST_CLIENT = 1; dotnet test Tests/Server   # also asks the real modded game what it sees
 ```
+
+GitHub runs the first command on each push. It has no modded game: run the second one before a release.
 
 `SCPMODDEDROLE_VERBOSE=1`: detailed log. `SCPMODDEDROLE_MAX_IDS=3`: only three lent ids, to test recycling.
 

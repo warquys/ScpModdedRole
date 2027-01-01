@@ -1,16 +1,25 @@
 <Project>
   <!--
-    Machine paths. Set them in ScpModdedRole.user.props (next to this file, not in git) or with environment variables of the same name.
+    Machine paths. "sltest install" (Tests/) gives those of the server. Set the others in ScpModdedRole.user.props
+    (next to this file, not in git) or with environment variables of the same name.
   -->
   <Import Project="$(MSBuildThisFileDirectory)ScpModdedRole.user.props" Condition="Exists('$(MSBuildThisFileDirectory)ScpModdedRole.user.props')" />
+  <!-- The folders that "sltest install" chose. -->
+  <PropertyGroup>
+    <SlTestHome Condition="'$(SlTestHome)' == ''">$(SLTEST_HOME)</SlTestHome>
+    <SlTestHome Condition="'$(SlTestHome)' == '' and '$(OS)' == 'Windows_NT'">$(USERPROFILE)/.sltest</SlTestHome>
+    <SlTestHome Condition="'$(SlTestHome)' == ''">$(HOME)/.sltest</SlTestHome>
+  </PropertyGroup>
+  <Import Project="$(SlTestHome)/paths.props" Condition="Exists('$(SlTestHome)/paths.props')" />
   <PropertyGroup>
     <ScpModdedRoleRoot>$(MSBuildThisFileDirectory)</ScpModdedRoleRoot>
     <!-- SCPSL_Data\Managed folder of the dedicated server -->
-    <AnomalyServerReferenceDir Condition="'$(AnomalyServerReferenceDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</AnomalyServerReferenceDir>
-    <!-- Anomaly SDK (contains lib\net48 and lib\net6.0) -->
+    <AnomalyServerReferenceDir Condition="'$(AnomalyServerReferenceDir)' == ''">$(SlTestServerDir)/SCPSL_Data/Managed</AnomalyServerReferenceDir>
+    <!-- Anomaly of the dedicated server (contains plugins/global and dependencies/global) -->
+    <AnomalyServerDir Condition="'$(AnomalyServerDir)' == ''">$(SlTestAnomalyDir)</AnomalyServerDir>
+    <!-- For the client mod: Anomaly SDK (contains lib\net48 and lib\net6.0) -->
     <AnomalySdkRoot Condition="'$(AnomalySdkRoot)' == ''">$(ScpModdedRoleRoot)..\sdk-extract</AnomalySdkRoot>
     <!-- Copy of the modded game, launched once with ModLaunch/MelonLoader (for the client mod) -->
     <AnomalyGameRoot Condition="'$(AnomalyGameRoot)' == ''">$(ScpModdedRoleRoot)..\SCP SL client</AnomalyGameRoot>
-    <ScpModdedRoleHarmony Condition="'$(ScpModdedRoleHarmony)' == ''">$(APPDATA)\SCP Secret Laboratory\LabAPI\dependencies\global\0Harmony.dll</ScpModdedRoleHarmony>
   </PropertyGroup>
 </Project>

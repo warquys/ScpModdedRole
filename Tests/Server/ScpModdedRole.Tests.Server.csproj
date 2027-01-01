@@ -1,9 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- dotnet test: see Doc/getting-started.md of ScpSlModdedTestFramework. SlTestUseClient adds the real game. -->
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <!-- The server runs the first one. On Linux, the second one finds the tests and shows their results. -->
+    <TargetFrameworks>net48;net11.0</TargetFrameworks>
     <LangVersion>15</LangVersion>
     <RootNamespace>ScpModdedRole.Tests</RootNamespace>
+    <!-- "Resolved using .NET Framework": a plugin has no other build. -->
+    <NoWarn>$(NoWarn);NU1702</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />

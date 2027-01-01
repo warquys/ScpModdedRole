@@ -13,8 +13,8 @@
     <InternalsVisibleTo Include="ScpModdedRole.Tests.Server" />
     <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
     <PackageReference Include="Polyfill" Version="12.2.0" PrivateAssets="all" />
-    <Reference Include="Anomaly.Server" HintPath="$(AnomalySdkRoot)\lib\net48\Anomaly.Server.dll" Private="false" />
-    <Reference Include="Anomaly.Shared" HintPath="$(AnomalySdkRoot)\lib\net48\Anomaly.Shared.dll" Private="false" />
+    <Reference Include="Anomaly.Server" HintPath="$(AnomalyServerDir)/plugins/global/Anomaly.Server.dll" Private="false" />
+    <Reference Include="Anomaly.Shared" HintPath="$(AnomalyServerDir)/dependencies/global/Anomaly.Shared.dll" Private="false" />
     <Reference Include="Assembly-CSharp" HintPath="$(AnomalyServerReferenceDir)\Assembly-CSharp.dll" Private="false" />
     <Reference Include="Assembly-CSharp-firstpass" HintPath="$(AnomalyServerReferenceDir)\Assembly-CSharp-firstpass.dll" Private="false" />
     <Reference Include="CommandSystem.Core" HintPath="$(AnomalyServerReferenceDir)\CommandSystem.Core.dll" Private="false" />
@@ -22,6 +22,6 @@
     <Reference Include="UnityEngine.CoreModule" HintPath="$(AnomalyServerReferenceDir)\UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="Mirror" HintPath="$(AnomalyServerReferenceDir)\Mirror.dll" Private="false" />
     <Reference Include="Pooling" HintPath="$(AnomalyServerReferenceDir)\Pooling.dll" Private="false" />
-    <Reference Include="0Harmony" HintPath="$(ScpModdedRoleHarmony)" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(AnomalyServerDir)/dependencies/global/0Harmony.dll" Private="false" />
   </ItemGroup>
 </Project>
